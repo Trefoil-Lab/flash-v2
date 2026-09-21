@@ -1,6 +1,6 @@
 # flash-v2
 
-This software is meant for use in corona discharge or materials processing experiments. It provides GUI tools for controlling AC/DC power supplies and for collecting data from a multimeter.
+This software is intended for use in corona discharge or materials processing experiments. It provides GUI tools for controlling AC/DC power supplies and for collecting data from a multimeter.
 
 # Installation
 Regardless of the installation method, NI-VISA is needed to interface with the instruments.
@@ -64,9 +64,26 @@ If at any point the flash control window is closed, the experiment will automati
 | Pulse Period          | Period of the pulse in milliseconds                                    |                                                             |
 | Duty Cycle            | Duty cycle of the pulse by percentage.                                 |                                                             |
 
+Be careful when using pulsed output - the power supply can only handle so many commands per second. There is a tradeoff between pulse rate and sample rate.
+
 ## Multimeter
 
 ![Multimeter GUI](doc/multimeter.png)
+
+To collect data from an experiment:
+
+1. Specify the output folder and an experiment memo. The memo should have enough detail to remind you of the specifics of the experiment.
+
+1. Press the connect button to connect to the multimeter. A dialog will open and prompt for the COM port the multimeter is connected to. If you do not know which COM port the multimeter is connected to, you can use the Windows [device manager](https://www.taltech.com/support/identify-com-port/) to find it. Enter the COM port number then press OK to connect.
+![Connection dialog for the multimeter](doc/connection_dialog_multimeter.png)
+
+1. Use the function dropdown to select the parameter to be measured. The auto zero checkbox tells the multimeter to auto zero when checked. Refer to the [manufacturer's manual](https://www.keysight.com/us/en/assets/9018-01063/user-manuals/9018-01063.pdf) to ensure the multimeter probes are properly wired and that the correct settings have been chosen for the application.
+
+1. Click start to begin data collection. Data will begin populating the graph, and will be saved to disk every 10 seconds. The latest value will be displayed in the top right.
+
+1. Press stop to stop the experiment. If desired, change any settings then press start to begin collecting data again.
+
+If at any point the multimeter control window is closed, data collection will automatically be stopped. Data collection rate is determined by the capabilities of the multimeter.
 
 # Architecture
 ## Flash
@@ -134,6 +151,17 @@ sequenceDiagram
 ```
 
 ## Packaging
+[PyInstaller](https://pyinstaller.org/en/stable/) is used to package the application into an executable:
 ```sh
 uv run pyinstaller --windowed --name flash-v2 main.py
 ```
+
+# Future Work
+## Short Term
+- [ ] More complete architecture documentation
+- [ ] Support for Eurotherm 2400 series control over RS485 Modbus
+- [ ] Additional error dialogs
+- [ ] Common errors and how to resolve them
+- [ ] Better console logging (use Python built-in)
+## Long Term
+- [ ] Integrate all control interfaces into single experiment timeline for better synchronization and control
