@@ -1,6 +1,6 @@
 # flash-v2
 
-This software is intended for use in corona discharge or materials processing experiments. It provides GUI tools for controlling AC/DC power supplies and for collecting data from a multimeter.
+This software is intended for use in corona discharge or materials processing experiments. It provides GUI tools for controlling AC/DC power supplies, for collecting data from a multimeter, and for controlling a Eurotherm 2404.
 
 # Installation
 Regardless of the installation method, NI-VISA is needed to interface with the instruments.
@@ -85,6 +85,16 @@ To collect data from an experiment:
 
 If at any point the multimeter control window is closed, data collection will automatically be stopped. Data collection rate is determined by the capabilities of the multimeter.
 
+## Eurotherm
+
+![Eurotherm controller GUI](doc/eurotherm.png)
+
+![Connection dialog for the Eurotherm](doc/connection_dialog_eurotherm.png)
+
+![Segments configuration dialog for the Eurotherm](doc/segments_dialog_eurotherm.png)
+
+![Example of segments configuration preview](doc/segments_preview_eurotherm.png)
+
 # Architecture
 ## Flash
 
@@ -159,7 +169,8 @@ uv run pyinstaller --windowed --name flash-v2 main.py
 # Future Work
 ## Short Term
 - [ ] More complete architecture documentation
-- [ ] Support for Eurotherm 2400 series control over RS485 Modbus
+- [x] Support for Eurotherm 2400 series control over RS485 Modbus
+- [ ] Add storage location prompt for Eurotherm controller (forgot)
 - [ ] Additional error dialogs
 - [ ] Common errors and how to resolve them
 - [ ] Better console logging (use Python built-in)
