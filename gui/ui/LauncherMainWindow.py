@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(286, 176)
+        MainWindow.resize(286, 208)
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Minimum)
         sizePolicy.setHorizontalStretch(0)
@@ -47,6 +47,9 @@ class Ui_MainWindow(object):
         self.MultimeterPushButton = QtWidgets.QPushButton(parent=self.centralwidget)
         self.MultimeterPushButton.setObjectName("MultimeterPushButton")
         self.verticalLayout.addWidget(self.MultimeterPushButton)
+        self.EurothermPushButton = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.EurothermPushButton.setObjectName("EurothermPushButton")
+        self.verticalLayout.addWidget(self.EurothermPushButton)
         spacerItem2 = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.verticalLayout.addItem(spacerItem2)
         self.horizontalLayout.addLayout(self.verticalLayout)
@@ -70,3 +73,4 @@ class Ui_MainWindow(object):
         self.DCpushButton.setText(_translate("MainWindow", "DC"))
         self.ACpushButton.setText(_translate("MainWindow", "AC"))
         self.MultimeterPushButton.setText(_translate("MainWindow", "Multimeter"))
+        self.EurothermPushButton.setText(_translate("MainWindow", "Eurotherm"))

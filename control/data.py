@@ -73,6 +73,27 @@ class Data(ABC):
         pass
 
 @dataclass
+class EurothermData(Data):
+    """
+    Implementation of Data for Eurotherm experiments.
+
+    * `timestamp : float` timestamp provided by datetime.datetime.now().timestamp()
+    * `time : float` delta time provided by time.monotonic()
+    * `setpoint : float` target temperature
+    * `process_value : float` actual measured temperature
+    """
+    timestamp : float
+    time : float
+    setpoint : float
+    process_value : float
+
+    def __iter__(self):
+        return iter((self.timestamp, self.time, self.setpoint, self.process_value))
+    @property
+    def header(self):
+        return ','.join(['timestamp', 'time(s)', 'setpoint(C)', 'processvalue(C)'])
+
+@dataclass
 class MultimeterData(Data):
     """
     Implementation of Data for multimeter measurements.
